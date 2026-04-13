@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empreeende + - Gestão para Pequenos Empreendedores</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Empreeende +</h1>
+        <p>Gestão simples para o seu negócio</p>
+    </header>
+
+    <main class="main">
+        <nav class="menu">
+            <button class="menu-btn" data-screen="vendas">
+                <span class="icon">🍽️</span>
+                <span class="label">Vendeu Hoje</span>
+            </button>
+            <button class="menu-btn" data-screen="estoque">
+                <span class="icon">📦</span>
+                <span class="label">Estoque</span>
+            </button>
+            <button class="menu-btn" data-screen="financas">
+                <span class="icon">💰</span>
+                <span class="label">Finanças</span>
+            </button>
+            <button class="menu-btn" data-screen="cardapio">
+                <span class="icon">📋</span>
+                <span class="label">Cardápio</span>
+            </button>
+            <button class="menu-btn" data-screen="relatorio">
+                <span class="icon">📊</span>
+                <span class="label">Relatório</span>
+            </button>
+            <button class="menu-btn" data-screen="dicas">
+                <span class="icon">💡</span>
+                <span class="label">Dicas</span>
+            </button>
+        </nav>
+
+        <section id="vendas" class="screen active">
+            <h2>Vendeu Hoje</h2>
+            <div class="products">
+                <button class="product-btn" data-product="marmita">
+                    <img src="assets/img/marmita.png" alt="Marmita" onerror="this.style.display='none'">
+                    <span>Marmita</span>
+                    <span class="price">R$ 12,00</span>
+                </button>
+                <button class="product-btn" data-product="suco">
+                    <img src="assets/img/suco.png" alt="Suco" onerror="this.style.display='none'">
+                    <span>Suco</span>
+                    <span class="price">R$ 5,00</span>
+                </button>
+                <button class="product-btn" data-product="doce">
+                    <img src="assets/img/doce.png" alt="Doce" onerror="this.style.display='none'">
+                    <span>Doce</span>
+                    <span class="price">R$ 3,00</span>
+                </button>
+            </div>
+            <div class="voice-section">
+                <button id="voiceBtn" class="voice-btn">
+                    <span>🎤</span>
+                    <span>Fale o que vendeu ou gastou</span>
+                </button>
+            </div>
+            <div id="vendaFeedback" class="feedback" hidden></div>
+        </section>
+
+        <section id="estoque" class="screen">
+            <h2>Estoque</h2>
+            <ul class="estoque-list" id="estoqueList">
+                <li class="estoque-item" data-item="arroz">
+                    <span class="item-icon">🍚</span>
+                    <span class="item-name">Arroz</span>
+                    <span class="item-qty">5 kg</span>
+                </li>
+                <li class="estoque-item" data-item="carne">
+                    <span class="item-icon">🥩</span>
+                    <span class="item-name">Carne</span>
+                    <span class="item-qty">2 kg</span>
+                </li>
+                <li class="estoque-item low-stock" data-item="acucar">
+                    <span class="item-icon">🍯</span>
+                    <span class="item-name">Açúcar</span>
+                    <span class="item-qty">1 pacote ⚠️</span>
+                </li>
+            </ul>
+            <div class="voice-section">
+                <button id="voiceEstoqueBtn" class="voice-btn">
+                    <span>🎤</span>
+                    <span>Adicionar item por voz</span>
+                </button>
+            </div>
+            <div id="estoqueConfirmBox" class="confirm-box" hidden>
+                <p id="estoqueConfirmText"></p>
+                <div class="confirm-buttons">
+                    <button id="estoqueConfirmYes" class="confirm-btn sim">Sim ✓</button>
+                    <button id="estoqueConfirmNo" class="confirm-btn nao">Não ✗</button>
+                </div>
+            </div>
+            <button id="addEstoqueBtn" class="add-btn">+ Adicionar Item</button>
+        </section>
+
+        <section id="financas" class="screen">
+            <h2>💰 Minhas Finanças</h2>
+            <div class="financas-box">
+                <div class="financa-card" data-financa="vendas">
+                    <span class="financa-icon">📈</span>
+                    <span class="financa-label">Vendas do Dia</span>
+                    <span class="financa-value" id="vendasTotal">R$ 0,00</span>
+                </div>
+                <div class="financa-card despesa-card" data-financa="despesas">
+                    <span class="financa-icon">📉</span>
+                    <span class="financa-label">Despesas</span>
+                    <span class="financa-value" id="despesasTotal">R$ 0,00</span>
+                </div>
+                <div class="financa-card saldo-card" data-financa="saldo">
+                    <span class="financa-icon">💵</span>
+                    <span class="financa-label">Saldo (Lucro)</span>
+                    <span class="financa-value" id="saldoTotal">R$ 0,00</span>
+                </div>
+            </div>
+            <div class="despesas-section">
+                <h3>➕ Registrar Despesa</h3>
+                <div class="despesas-input-group">
+                    <input type="text" id="despesaDesc" placeholder="Ex: Carne, Transporte..." class="despesa-input">
+                    <input type="number" id="despesaValor" placeholder="Valor R$" class="despesa-input valor-input">
+                    <button id="addDespesaBtn" class="add-despesa-btn">Adicionar</button>
+                </div>
+                <ul id="despesasList" class="despesas-list"></ul>
+            </div>
+            <div class="historico-vendas">
+                <h3>📝 Histórico de Vendas</h3>
+                <ul id="historicoVendasList" class="historico-list"></ul>
+            </div>
+            <button class="info-btn" id="infoCalcBtn">📖 Como calcular o lucro?</button>
+            <button class="danger-btn" id="limparVendasBtn">🗑️ Limpar Vendas de Hoje</button>
+        </section>
+
+        <section id="cardapio" class="screen">
+            <h2>📋 Meu Cardápio</h2>
+            <div id="cardapioList" class="cardapio-list">
+                <div class="cardapio-item">
+                    <span>Marmita</span>
+                    <span class="cardapio-price">R$ 12,00</span>
+                </div>
+                <div class="cardapio-item">
+                    <span>Suco</span>
+                    <span class="cardapio-price">R$ 5,00</span>
+                </div>
+                <div class="cardapio-item">
+                    <span>Doce</span>
+                    <span class="cardapio-price">R$ 3,00</span>
+                </div>
+            </div>
+            <div class="voice-section">
+                <button id="voiceCardapioBtn" class="voice-btn">
+                    <span>🎤</span>
+                    <span>Editar cardápio por voz</span>
+                </button>
+            </div>
+            <div id="cardapioConfirmBox" class="confirm-box" hidden>
+                <p id="cardapioConfirmText"></p>
+                <div class="confirm-buttons">
+                    <button id="cardapioConfirmYes" class="confirm-btn sim">Sim ✓</button>
+                    <button id="cardapioConfirmNo" class="confirm-btn nao">Não ✗</button>
+                </div>
+            </div>
+            <div class="ajuda-cardapio">
+                <p>💡 <strong>Comandos por voz:</strong></p>
+                <ul>
+                    <li>"marmita para 15 reais" - altera preço</li>
+                    <li>"ver cardápio" - ouve os preços</li>
+                    <li>"adicionar produto X por Y reais"</li>
+                    <li>"remover marmita" - remove do cardápio</li>
+                </ul>
+            </div>
+            <button id="shareWhatsApp" class="whatsapp-btn">
+                <span>📱</span>
+                <span>Enviar Cardápio pelo WhatsApp</span>
+            </button>
+        </section>
+
+        <section id="relatorio" class="screen">
+            <h2>📊 Resumo da Semana</h2>
+            <div class="resumo-cards">
+                <div class="resumo-card">
+                    <span class="resumo-label">Total Vendido</span>
+                    <span class="resumo-value" id="resumoVendas">R$ 0,00</span>
+                </div>
+                <div class="resumo-card">
+                    <span class="resumo-label">Total Despesas</span>
+                    <span class="resumo-value" id="resumoDespesas">R$ 0,00</span>
+                </div>
+                <div class="resumo-card destaque">
+                    <span class="resumo-label">Lucro da Semana</span>
+                    <span class="resumo-value" id="resumoLucro">R$ 0,00</span>
+                </div>
+            </div>
+            <div class="produtos-vendidos">
+                <h3>🏆 Produtos Mais Vendidos</h3>
+                <ul id="produtosMaisVendidos"></ul>
+            </div>
+            <div class="metas-section">
+                <h3>🎯 Suas Metas</h3>
+                <div class="meta-item">
+                    <span>Meta diária:</span>
+                    <input type="number" id="metaDiaria" value="100" class="meta-input"> R$
+                </div>
+                <div class="meta-progress">
+                    <div id="metaProgressBar" class="progress-bar"></div>
+                    <span id="metaProgressText">0% da meta</span>
+                </div>
+            </div>
+            <button class="info-btn" id="ouvirResumoBtn">🎧 Ouvir Resumo</button>
+            <button class="export-btn" id="exportarJsonBtn">📥 Exportar Vendas (JSON)</button>
+        </section>
+
+        <section id="dicas" class="screen">
+            <h2>💡 Dicas de Hoje</h2>
+            <div id="dicaCard" class="dica-card">
+                <p id="dicaTexto">Carregando dica...</p>
+            </div>
+            <button class="nav-dica-btn" id="proximaDicaBtn">➡️ Próxima Dica</button>
+            <div class="dicas-categorias">
+                <h3>Categorias</h3>
+                <button class="categoria-btn" data-cat="vendas">💰 Vendas</button>
+                <button class="categoria-btn" data-cat="financas">📊 Finanças</button>
+                <button class="categoria-btn" data-cat="cliente">🤝 Cliente</button>
+                <button class="categoria-btn" data-cat="marketing">📢 Marketing</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Empreeende + © 2026</p>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
